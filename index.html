@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KING STORE - Top Up & Bongkar Chip Domino</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        gold: {
+                            100: '#fef08a',
+                            300: '#fde047',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                            700: '#a16207',
+                        },
+                        dark: {
+                            900: '#0f172a',
+                            800: '#1e293b',
+                            700: '#334155',
+                        }
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(202, 138, 4, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(202, 138, 4, 0.08), transparent 25%);
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(253, 224, 71, 0.1);
+        }
+        .package-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .package-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px -5px rgba(234, 179, 8, 0.3);
+            border-color: rgba(234, 179, 8, 0.5);
+        }
+        .package-card.active {
+            border-color: #eab308;
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(202, 138, 4, 0.2));
+            box-shadow: 0 0 15px rgba(234, 179, 8, 0.4);
+        }
+        
+        /* Coin CSS Art */
+        .coin-icon {
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, #fde047 30%, #ca8a04 80%, #a16207 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #fef08a;
+            box-shadow: inset 0 0 5px rgba(0,0,0,0.5), 0 2px 5px rgba(0,0,0,0.5);
+            font-weight: bold;
+            color: #713f12;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="glass-card sticky top-0 z-50 border-b border-yellow-500/20 shadow-lg shadow-yellow-500/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-yellow-300 to-yellow-600 flex items-center justify-center text-dark-900 font-bold text-xl shadow-[0_0_10px_rgba(234,179,8,0.5)]">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <span class="font-bold text-2xl tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-yellow-500">
+                        KING STORE
+                    </span>
+                </div>
+                <div class="flex justify-center gap-6">
+                <a href="https://wa.me/6288242655948" target="_blank" class="text-gray-400 hover:text-green-500 transition-colors text-2xl">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+            </div>
+                <div class="hidden md:flex items-center text-sm text-gray-300 font-semibold gap-4">
+                    <span><i class="fa-solid fa-check-circle text-green-500 mr-1"></i> Terpercaya</span>
+                    <span><i class="fa-solid fa-bolt text-yellow-500 mr-1"></i> Proses Cepat</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-400xl mx-auto px-4 py-1000 w-fulll">
+        
+        <!-- Hero Banner -->
+    <div class="pt-10 pb-6 max-w-4xl mx-auto px-4">
+        <div class="relative rounded-2xl overflow-hidden glass-card h-48 sm:h-64 flex items-center justify-center border border-gold-500/20 shadow-[0_0_30px_rgba(234,179,8,0.1)]">
+            <div class="absolute inset-0 bg-gradient-to-r from-black/80 to-transparent z-10"></div>
+            <!-- Decorative coins background -->
+            <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#EAB308 1px, transparent 1px); background-size: 20px 20px;"></div>
+            <div class="relative z-20 w-full px-8 flex flex-col justify-center">
+                <h1 class="text-3xl sm:text-5xl font-black mb-2 text-white drop-shadow-lg">ROYAL DREAM</h1>
+                <p class="text-gold-300 font-medium text-lg max-w-md drop-shadow-md">order & Bongkar Chip Termurah, Tercepat, dan Otomatis.</p>
+                <div class="mt-4 flex gap-2">
+                    <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs font-semibold border border-green-500/30">✓ Buka 24 Jam</span>
+                    <span class="px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-xs font-semibold border border-blue-500/30">✓ Proses Detik</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+        <!-- Mode Toggle (TopUp / Bongkar) -->
+        <div class="flex justify-center mb-8">
+            <div class="bg-dark-800 p-1 rounded-full flex gap-1 border border-yellow-500/20 shadow-lg">
+                <button id="btn-topup" onclick="switchTab('topup')" class="px-8 py-3 rounded-full text-sm font-bold transition-all bg-yellow-500 text-dark-900 shadow-[0_0_15px_rgba(234,179,8,0.4)]">
+                    <i class="fa-solid fa-cart-shopping mr-2"></i> order Chip
+                </button>
+                <button id="btn-bongkar" onclick="switchTab('bongkar')" class="px-8 py-3 rounded-full text-sm font-bold transition-all text-gray-400 hover:text-white">
+                    <i class="fa-solid fa-hand-holding-dollar mr-2"></i> Bongkar Chip
+                </button>
+            </div>
+        </div>
+
+        <!-- SECTION: TOP UP -->
+        <section id="section-topup" class="block animate-fade-in">
+            <!-- User ID Input -->
+            <div class="glass-card rounded-2xl p-6 mb-6">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-8 h-8 rounded-full bg-yellow-500/20 flex items-center justify-center text-yellow-400">1</div>
+                    <h2 class="text-xl font-bold">Masukkan ID Pemain</h2>
+                </div>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <i class="fa-solid fa-gamepad text-gray-400"></i>
+                    </div>
+                    <input type="number" id="input-player-id" placeholder="Contoh: 12345678" class="w-full bg-dark-900 border border-dark-700 text-white text-lg rounded-xl focus:ring-yellow-500 focus:border-yellow-500 block pl-10 p-4 transition-all" required>
+                </div>
+                <p class="text-xs text-gray-400 mt-2"><i class="fa-solid fa-circle-info mr-1"></i> Pastikan ID pemain Anda sudah benar.</p>
+            </div>
+
+            <!-- Package Selection -->
+            <div class="glass-card rounded-2xl p-6 mb-6">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-8 h-8 rounded-full bg-yellow-500/20 flex items-center justify-center text-yellow-400">2</div>
+                    <h2 class="text-xl font-bold">Pilih Nominal Chip</h2>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" id="topup-grid">
+                    <!-- Packages generated via JS -->
+                </div>
+            </div>
+
+            <!-- Checkout Topup -->
+            <div class="glass-card rounded-2xl p-6 mb-6 border-t-4 border-t-yellow-500">
+                <h3 class="text-lg font-bold text-gray-300 mb-2">Total Pembayaran</h3>
+                <div class="flex justify-between items-end mb-6">
+                    <div>
+                        <p class="text-sm text-gray-400" id="topup-selected-name">Belum ada paket dipilih</p>
+                    </div>
+                    <div class="text-3xl font-bold text-yellow-400" id="topup-total-price">Rp 0</div>
+                </div>
+                
+                <div class="bg-dark-900 p-4 rounded-xl border border-blue-500/30 flex items-center gap-4 mb-6">
+                    <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center p-1">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/7/72/Logo_dana_blue.svg" alt="DANA" class="w-full object-contain">
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold">DANA </p>
+                        <p class="text-xs text-gray-400">No. DANA: 088970369207</p>
+                    </div>
+                </div>
+
+                <button onclick="processTopup()" class="w-full bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-400 hover:to-yellow-500 text-dark-900 font-bold text-lg py-4 rounded-xl shadow-lg transition-all transform hover:scale-[1.02]">
+                    <i class="fa-solid fa-wallet mr-2"></i> Bayar Sekarang via DANA
+                </button>
+            </div>
+        </section>
+
+
+        <!-- SECTION: BONGKAR -->
+        <section id="section-bongkar" class="hidden animate-fade-in">
+            <!-- Target ID Info -->
+            <div class="glass-card rounded-2xl p-6 mb-6 border border-red-500/30 relative overflow-hidden">
+                <div class="absolute right-0 top-0 opacity-10 transform translate-x-4 -translate-y-4">
+                    <i class="fa-solid fa-lock text-8xl text-red-500"></i>
+                </div>
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-8 h-8 rounded-full bg-red-500/20 flex items-center justify-center text-red-400"><i class="fa-solid fa-lock"></i></div>
+                    <h2 class="text-xl font-bold">ID Tujuan Bongkar</h2>
+                </div>
+                <div class="bg-dark-900 p-4 rounded-xl border border-dark-700 flex justify-between items-center relative z-10">
+                    <div>
+                        <p class="text-xs text-gray-400 mb-1">Kirim Chip Anda ke ID ini:</p>
+                        <p class="text-2xl font-bold text-yellow-400 tracking-widest">34747823</p>
+                    </div>
+                    <button onclick="copyToClipboard('24991777')" class="bg-dark-700 hover:bg-dark-800 text-white px-4 py-2 rounded-lg text-sm transition-colors border border-gray-600">
+                        <i class="fa-regular fa-copy mr-1"></i> Salin ID
+                    </button>
+                </div>
+                <p class="text-xs text-red-400 mt-3 font-semibold"><i class="fa-solid fa-triangle-exclamation mr-1"></i> PENTING: Mohon pastikan ID tujuan sudah benar.apabila ID tersebut kurang ataupun salah ID bukan tanggung jawab kami.</p>
+            </div>
+
+            <!-- Package Selection -->
+            <div class="glass-card rounded-2xl p-6 mb-6">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-8 h-8 rounded-full bg-yellow-500/20 flex items-center justify-center text-yellow-400">2</div>
+                    <h2 class="text-xl font-bold">Pilih Nominal Bongkar</h2>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" id="bongkar-grid">
+                    <!-- Packages generated via JS -->
+                </div>
+            </div>
+
+            <!-- Checkout Bongkar -->
+            <div class="glass-card rounded-2xl p-6 mb-6 border-t-4 border-t-green-500">
+                <h3 class="text-lg font-bold text-gray-300 mb-2">Total Dana Diterima</h3>
+                <div class="flex justify-between items-end mb-6">
+                    <div>
+                        <p class="text-sm text-gray-400" id="bongkar-selected-name">Belum ada paket dipilih</p>
+                    </div>
+                    <div class="text-3xl font-bold text-green-400" id="bongkar-total-price">Rp 0</div>
+                </div>
+
+                <button onclick="processBongkar()" class="w-full bg-gradient-to-r from-green-500 to-green-600 hover:from-green-400 hover:to-green-500 text-white font-bold text-lg py-4 rounded-xl shadow-lg transition-all transform hover:scale-[1.02]">
+                    <i class="fa-brands fa-whatsapp text-xl mr-2"></i> Konfirmasi Bongkar via WA
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark-900 border-t border-dark-700 mt-auto py-8">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="flex justify-center items-center gap-2 mb-4">
+                <i class="fa-solid fa-crown text-yellow-500 text-2xl"></i>
+                <h2 class="text-2xl font-bold text-white">KING STORE</h2>
+            </div>
+            <p class="text-gray-400 text-sm mb-6">Pusat order dan Bongkar Chip Royal Dream<br>Cepat & Terpercaya, Buka 24 Jam.</p>
+            
+            <p class="text-gray-500 text-xs mt-6">&copy; 2026 KING STORE. AMAN TERPECAYA 100%.</p>
+        </div>
+    </footer>
+
+    <!-- MODAL: Topup Confirmation -->
+    <div id="modal-topup" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[100] hidden items-center justify-center p-4">
+        <div class="glass-card rounded-2xl p-6 md:p-8 max-w-md w-full relative border border-yellow-500 text-center animate-[scaleIn_0.3s_ease-out]">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            
+            <div class="w-20 h-20 bg-yellow-500/20 rounded-full flex items-center justify-center mx-auto mb-4 border-2 border-yellow-500">
+                <i class="fa-solid fa-money-bill-transfer text-3xl text-yellow-500"></i>
+            </div>
+            
+            <h2 class="text-2xl font-bold mb-2">Menunggu Pembayaran</h2>
+            <p class="text-gray-300 text-sm mb-6">Anda akan diarahkan ke aplikasi DANA. Setelah melakukan pembayaran, <span class="text-yellow-400 font-bold">wajib</span> klik tombol di bawah untuk konfirmasi ke Admin.</p>
+            
+            <div class="bg-dark-900 rounded-lg p-4 mb-6 border border-dark-700 text-left">
+                <p class="text-sm text-gray-400 mb-1">ID Pemain: <span id="modal-id" class="text-white font-bold"></span></p>
+                <p class="text-sm text-gray-400 mb-1">Item: <span id="modal-item" class="text-white font-bold"></span></p>
+                <p class="text-sm text-gray-400">Total: <span id="modal-price" class="text-yellow-400 font-bold text-lg"></span></p>
+            </div>
+
+            <div class="flex flex-col gap-3">
+                <button id="btn-open-dana" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 rounded-xl transition-colors">
+                    1. Buka DANA / Bayar
+                </button>
+                <button id="btn-confirm-wa" class="w-full bg-green-600 hover:bg-green-500 text-white font-bold py-3 rounded-xl transition-colors opacity-50 cursor-not-allowed pointer-events-none">
+                    2. Saya Sudah Bayar (Konfirmasi WA)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed top-5 right-5 bg-dark-800 border border-yellow-500 text-white px-6 py-3 rounded-xl shadow-2xl z-[200] transform translate-x-[150%] transition-transform duration-300 flex items-center gap-3">
+        <i class="fa-solid fa-circle-check text-green-400 text-xl"></i>
+        <span id="toast-message" class="text-sm font-semibold">Berhasil disalin!</span>
+    </div>
+
+    <script>
+        // Data Configuration
+        const WA_NUMBER = "6288242655948";
+        const BONGKAR_ID = "34747823";
+
+        const topupData = [
+            { amount: "100M", price: 7000, link: "https://link.dana.id/minta?full_url=https://qr.dana.id/v1/281012092026051486704688" },
+            { amount: "200M", price: 14000, link: "https://link.dana.id/minta?full_url=https://qr.dana.id/v1/281012092026051442985258" },
+            { amount: "300M", price: 21000, link: "https://link.dana.id/minta?full_url=https://qr.dana.id/v1/281012092026051477543086" },
+            { amount: "400M", price: 28000, link: "https://link.dana.id/minta?full_url=https://qr.dana.id/v1/281012092026051424453610" },
+            { amount: "500M", price: 35000, link: "https://link.dana.id/minta?full_url=https://qr.dana.id/v1/281012092026051494335693" },
+            { amount: "600M", price: 41000, link: "https://link.dana.id/minta?full_url=https://qr.dana.id/v1/281012092026051444140700" },
+            { amount: "700M", price: 47000, link: "https://link.dana.id/minta?full_url=https://qr.dana.id/v1/281012092026051413436593" },
+            { amount: "800M", price: 53000, link: "https://link.dana.id/minta?full_url=https://qr.dana.id/v1/281012092026051463885305" },
+            { amount: "900M", price: 59000, link: "https://link.dana.id/minta?full_url=https://qr.dana.id/v1/281012092026051432219299" },
+            { amount: "1B", price: 65000, link: "https://link.dana.id/minta?full_url=https://qr.dana.id/v1/281012092026051418776900" },
+            { amount: "2B", price: 125000, link: "https://link.dana.id/minta?full_url=https://qr.dana.id/v1/281012092026051487979764" }
+        ];
+
+        const bongkarData = [
+            { amount: "100M", price: 5000 },
+            { amount: "200M", price: 10000 },
+            { amount: "300M", price: 15000 },
+            { amount: "400M", price: 20000 },
+            { amount: "500M", price: 25000 },
+            { amount: "600M", price: 31000 },
+            { amount: "700M", price: 37000 },
+            { amount: "800M", price: 43000 },
+            { amount: "900M", price: 49000 },
+            { amount: "1B", price: 55000 },
+            { amount: "2B", price: 11000 }
+        ];
+
+        // State variables
+        let selectedTopup = null;
+        let selectedBongkar = null;
+
+        // Utilities
+        function formatRupiah(number) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(number);
+        }
+
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            const icon = toast.querySelector('i');
+            
+            document.getElementById('toast-message').innerText = message;
+            
+            if (isError) {
+                toast.classList.replace('border-yellow-500', 'border-red-500');
+                icon.className = 'fa-solid fa-circle-xmark text-red-500 text-xl';
+            } else {
+                toast.classList.replace('border-red-500', 'border-yellow-500');
+                icon.className = 'fa-solid fa-circle-check text-green-400 text-xl';
+            }
+
+            toast.style.transform = 'translateX(0)';
+            setTimeout(() => {
+                toast.style.transform = 'translateX(150%)';
+            }, 3000);
+        }
+
+        function copyToClipboard(text) {
+            const dummy = document.createElement("textarea");
+            document.body.appendChild(dummy);
+            dummy.value = text;
+            dummy.select();
+            document.execCommand("copy");
+            document.body.removeChild(dummy);
+            showToast("ID Bongkar berhasil disalin!");
+        }
+
+        // Render Grids
+        function renderGrids() {
+            const topupGrid = document.getElementById('topup-grid');
+            const bongkarGrid = document.getElementById('bongkar-grid');
+
+            // Render Topup
+            topupData.forEach((pkg, index) => {
+                const card = document.createElement('div');
+                card.className = 'package-card bg-dark-800 border border-dark-700 rounded-xl p-4 flex flex-col items-center justify-center text-center';
+                card.innerHTML = `
+                    <div class="coin-icon mb-3">D</div>
+                    <div class="font-bold text-lg text-white mb-1">${pkg.amount}</div>
+                    <div class="text-yellow-400 font-semibold text-sm">${formatRupiah(pkg.price)}</div>
+                `;
+                card.onclick = () => selectTopup(index, card);
+                topupGrid.appendChild(card);
+            });
+
+            // Render Bongkar
+            bongkarData.forEach((pkg, index) => {
+                const card = document.createElement('div');
+                card.className = 'package-card bg-dark-800 border border-dark-700 rounded-xl p-4 flex flex-col items-center justify-center text-center';
+                card.innerHTML = `
+                    <div class="coin-icon mb-3">D</div>
+                    <div class="font-bold text-lg text-white mb-1">${pkg.amount}</div>
+                    <div class="text-green-400 font-semibold text-sm">Terima: ${formatRupiah(pkg.price)}</div>
+                `;
+                card.onclick = () => selectBongkar(index, card);
+                bongkarGrid.appendChild(card);
+            });
+        }
+
+        // Selection Logic
+        function selectTopup(index, cardElement) {
+            selectedTopup = topupData[index];
+            document.querySelectorAll('#topup-grid .package-card').forEach(el => el.classList.remove('active'));
+            cardElement.classList.add('active');
+            
+            document.getElementById('topup-selected-name').innerText = `Chip Emas ${selectedTopup.amount}`;
+            document.getElementById('topup-total-price').innerText = formatRupiah(selectedTopup.price);
+        }
+
+        function selectBongkar(index, cardElement) {
+            selectedBongkar = bongkarData[index];
+            document.querySelectorAll('#bongkar-grid .package-card').forEach(el => el.classList.remove('active'));
+            cardElement.classList.add('active');
+            
+            document.getElementById('bongkar-selected-name').innerText = `Jual Chip ${selectedBongkar.amount}`;
+            document.getElementById('bongkar-total-price').innerText = formatRupiah(selectedBongkar.price);
+        }
+
+        // Tab Switcher
+        function switchTab(tab) {
+            const btnTopup = document.getElementById('btn-topup');
+            const btnBongkar = document.getElementById('btn-bongkar');
+            const secTopup = document.getElementById('section-topup');
+            const secBongkar = document.getElementById('section-bongkar');
+
+            if (tab === 'topup') {
+                btnTopup.className = "px-8 py-3 rounded-full text-sm font-bold transition-all bg-yellow-500 text-dark-900 shadow-[0_0_15px_rgba(234,179,8,0.4)]";
+                btnBongkar.className = "px-8 py-3 rounded-full text-sm font-bold transition-all text-gray-400 hover:text-white";
+                secTopup.classList.remove('hidden');
+                secBongkar.classList.add('hidden');
+            } else {
+                btnBongkar.className = "px-8 py-3 rounded-full text-sm font-bold transition-all bg-yellow-500 text-dark-900 shadow-[0_0_15px_rgba(234,179,8,0.4)]";
+                btnTopup.className = "px-8 py-3 rounded-full text-sm font-bold transition-all text-gray-400 hover:text-white";
+                secBongkar.classList.remove('hidden');
+                secTopup.classList.add('hidden');
+            }
+        }
+
+        // Process Functions
+        function processTopup() {
+            const playerId = document.getElementById('input-player-id').value;
+            
+            if (!playerId) {
+                showToast("Mohon masukkan ID Pemain terlebih dahulu!", true);
+                document.getElementById('input-player-id').focus();
+                return;
+            }
+            if (!selectedTopup) {
+                showToast("Mohon pilih nominal chip!", true);
+                return;
+            }
+
+            // Populate Modal
+            document.getElementById('modal-id').innerText = playerId;
+            document.getElementById('modal-item').innerText = selectedTopup.amount;
+            document.getElementById('modal-price').innerText = formatRupiah(selectedTopup.price);
+            
+            // Setup Modal Buttons
+            const btnDana = document.getElementById('btn-open-dana');
+            const btnWA = document.getElementById('btn-confirm-wa');
+            
+            btnDana.onclick = () => {
+                window.open(selectedTopup.link, '_blank');
+                // Enable WA button after clicking DANA
+                btnWA.classList.remove('opacity-50', 'cursor-not-allowed', 'pointer-events-none');
+                btnDana.innerText = "Buka Ulang Link DANA";
+                btnDana.classList.replace('bg-blue-600', 'bg-dark-700');
+            };
+
+            btnWA.onclick = () => {
+                const textWA = `Halo Admin *KING STORE*,%0ASaya sudah melakukan pembayaran Top Up Chip.%0A%0A*Rincian Order:*%0A- ID Pemain : *${playerId}*%0A- Nominal : *${selectedTopup.amount}*%0A- Harga : *${formatRupiah(selectedTopup.price)}*%0A- Metode : *DANA*%0A%0AMohon segera diproses. Terima kasih.`;
+                window.open(`https://wa.me/${WA_NUMBER}?text=${textWA}`, '_blank');
+                closeModal();
+            };
+
+            // Show Modal
+            document.getElementById('modal-topup').style.display = 'flex';
+        }
+
+        function processBongkar() {
+            if (!selectedBongkar) {
+                showToast("Mohon pilih nominal chip yang ingin dibongkar!", true);
+                return;
+            }
+
+            const textWA = `Halo Admin *KING STORE*,%0ASaya ingin bongkar chip domino.%0A%0A*Rincian Bongkar:*%0A- Jumlah Chip : *${selectedBongkar.amount}*%0A- Dana Diterima : *${formatRupiah(selectedBongkar.price)}*%0A%0ASaya akan mengirim chip ke ID Admin: *${BONGKAR_ID}*%0A%0AMohon siapkan dana saya dan saya akan siapkan nomor rekening/E-wallet saya.`;
+            window.open(`https://wa.me/${WA_NUMBER}?text=${textWA}`, '_blank');
+        }
+
+        function closeModal() {
+            document.getElementById('modal-topup').style.display = 'none';
+            // Reset buttons state
+            const btnDana = document.getElementById('btn-open-dana');
+            const btnWA = document.getElementById('btn-confirm-wa');
+            btnWA.classList.add('opacity-50', 'cursor-not-allowed', 'pointer-events-none');
+            btnDana.innerText = "1. Buka DANA / Bayar";
+            btnDana.classList.replace('bg-dark-700', 'bg-blue-600');
+        }
+
+        // Initialize
+        window.onload = () => {
+            renderGrids();
+        };
+    </script>
+</body>
+</html>
